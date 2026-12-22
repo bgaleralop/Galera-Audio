@@ -1,0 +1,59 @@
+# Built application files
+*.apk
+*.aab
+*. ap_
+*.dex
+
+# Files for the Dalvik VM
+*.class
+
+# Java class files
+*.jar
+
+# Bytecode like JNI libraries
+*.so
+
+# Local configuration file (sdk path, ndk path, etc.)
+local.properties
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Gradle & build outputs
+build/
+.gradle/
+out/
+
+# Signing files & keystores
+*.jks
+*.keystore
+keystore.properties
+
+# KSP / Room / Hilt generated artifacts outside build/
+**/generated/
+
+# Log files
+*.log
+
+# Google Services (si alguna vez se añadiera)
+google-services.json
+
+# OS-specific files (Linux / Ubuntu / macOS / Windows)
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+*~
+
+# Local AI / agent working files (opcional)
+.opencode/
+*.swp
+*.swo
