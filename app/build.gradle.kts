@@ -45,6 +45,19 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
 
     // Media3 (ExoPlayer + Session + UI )
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.session)
+    implementation(libs.androidx.media3.common)
+
+    // DataStore Preferences
+    implementation(libs.androidx.datastore.preferences)
+
+    // Material Icons
+    implementation(libs.androidx.compose.material.icons.extended.android)
+
+    // Coroutines & Lifecycle
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
