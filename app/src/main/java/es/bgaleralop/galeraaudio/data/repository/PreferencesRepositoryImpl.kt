@@ -1,11 +1,10 @@
 package es.bgaleralop.galeraaudio.data.repository
 
-import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
-import dagger.hilt.android.qualifiers.ApplicationContext
 import es.bgaleralop.galeraaudio.domain.model.PlaybackSession
 import es.bgaleralop.galeraaudio.domain.model.ThemeMode
 import es.bgaleralop.galeraaudio.domain.repository.PreferencesRepository
@@ -14,13 +13,11 @@ import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 
-val Context.dataStore by preferencesDataStore(name = "galera_audio_prefs")
-
 /**
  * Se encarga de la persistencia y lectura en las preferencias de la app.
  */
 class PreferencesRepositoryImpl @Inject constructor(
-    @ApplicationContext private val context: Context
+    private val dataStore: DataStore<Preferences>
 ) : PreferencesRepository {
 
     private object Keys {
@@ -31,7 +28,7 @@ class PreferencesRepositoryImpl @Inject constructor(
     }
 
     override fun observeThemeMode(): Flow<ThemeMode> {
-        return context.dataStore.data.map { preferences ->
+        return dataStore.data.map { preferences ->
             preferences[Keys.THEME_MODE]
                 ?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
                 ?: ThemeMode.SYSTEM
@@ -39,13 +36,13 @@ class PreferencesRepositoryImpl @Inject constructor(
     }
 
     override suspend fun setThemeMode(mode: ThemeMode) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             preferences[Keys.THEME_MODE] = mode.name
         }
     }
 
     override fun observeLastSession(): Flow<PlaybackSession> {
-        return context.dataStore.data.map { preferencers ->
+        return dataStore.data.map { preferencers ->
             PlaybackSession(
                 trackId = preferencers[Keys.LAST_TRACK_ID],
                 uriString = preferencers[Keys.LAST_URI_STRING],
@@ -55,7 +52,7 @@ class PreferencesRepositoryImpl @Inject constructor(
     }
 
     override suspend fun saveLastSession(session: PlaybackSession) {
-        context.dataStore.edit { preferences ->
+        dataStore.edit { preferences ->
             if (session.trackId != null) preferences[Keys.LAST_TRACK_ID] = session.trackId
             else preferences.remove(Keys.LAST_TRACK_ID)
 
