@@ -7,9 +7,8 @@ plugins {
 
 android {
     namespace = "es.bgaleralop.galeraaudio"
-    compileSdk {
-        version = release(37)
-    }
+    compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "es.bgaleralop.galeraaudio"
@@ -42,6 +41,7 @@ dependencies {
     // HILT
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    ksp(libs.kotlinMetadataJvm)
     implementation(libs.androidx.hilt.navigation.compose)
 
     // Media3 (ExoPlayer + Session + UI )
