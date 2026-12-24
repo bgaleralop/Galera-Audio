@@ -63,6 +63,11 @@ fun MiniPlayer(
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                ArtworkThumbnail(
+                    artworkUriString = track.artWorkUriString,
+                    size = 44.dp,
+                )
+                Spacer(modifier = Modifier.width(8.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = track.title,
