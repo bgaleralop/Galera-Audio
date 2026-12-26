@@ -62,6 +62,9 @@ dependencies {
     //Coil2
     implementation(libs.coil.compose)
 
+    // Room
+    implementation(libs.room.runtime)
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
