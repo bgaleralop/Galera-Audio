@@ -4,6 +4,7 @@ import androidx.room3.Dao
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
+import androidx.room3.Transaction
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -22,7 +23,7 @@ interface PlaylistDao {
         ORDER BY p.createdAt DESC
     """
     )
-    fun observePlaylistsWithCount(): Flow<PlaylistWithTracksIds>
+    fun observePlaylistsWithCount(): Flow<List<PlaylistWithTracksIds>>
 
     /**
      * Devuelve los id de las canciones de una playlist especifica.
@@ -60,6 +61,18 @@ interface PlaylistDao {
      */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addTrackToPlaylist(crossRef: PlaylistTrackCrossRef)
+
+    /**
+     * Crea una playlist y le añade una cancion.
+     */
+    @Transaction
+    suspend fun insertPlaylistAndAddTrack(
+        playlist: PlaylistEntity,
+        crossRef: PlaylistTrackCrossRef
+    ) {
+        insertPlaylist(playlist)
+        addTrackToPlaylist(crossRef)
+    }
 
     /**
      * Elimina un cancion de una playlist.
