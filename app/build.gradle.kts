@@ -14,7 +14,7 @@ android {
         applicationId = "es.bgaleralop.galeraaudio"
         minSdk = 28
         targetSdk = 37
-        versionCode = 1
+        versionCode = 2
         versionName = "1.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
