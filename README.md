@@ -16,6 +16,12 @@ un bug**](https://github.com/bgaleralop/Galera-Audio/issues)
 
 ---
 
+## Capturas
+
+|                 Biblioteca                  |            Listas de reproducción            |              Reproductor               |
+|:-------------------------------------------:|:--------------------------------------------:|:--------------------------------------:|
+| ![Biblioteca](docs/screenshots/library.png) | ![Playlists](docs/screenshots/playlists.png) | ![Player](docs/screenshots/player.png) |
+
 ## Por qué Galera Audio
 
 - **Sin anuncios ni rastreadores:** no requiere cuenta ni conexión a internet.
