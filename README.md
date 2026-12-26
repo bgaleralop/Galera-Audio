@@ -6,9 +6,9 @@ archivos de audio almacenados en el dispositivo.
 
 ---
 
-## Características principales (v1.0)
+## Características principales (v1.0.0)
 
-La etiqueta **`v1.0`** marca el primer MVP funcional y estable del proyecto:
+La etiqueta **`v1.0.0`** marca el primer MVP funcional y estable del proyecto:
 
 - **Biblioteca local unificada:** Escaneo automático de la carpeta pública `Music/` (vía
   `MediaStore`) y del directorio privado de la aplicación
@@ -67,11 +67,11 @@ es.bgaleralop.galera/
 
 ## Versionado en Git
 
-- **`v1.0`:** MVP offline con biblioteca local, sesión persistente, controles `±30''`, temas
+- **`v1.0.0`:** MVP offline con biblioteca local, sesión persistente, controles `±30''`, temas
   claro/oscuro e icono adaptativo.
 - Para consultar o compilar exactamente ese punto:
   ```bash
-  git checkout --detach v1.0
+  git checkout --detach v1.0.0
   ```
 
 ---

@@ -1,11 +1,12 @@
 package es.bgaleralop.galeraaudio.data.repository
 
-import es.bgaleralop.galeraaudio.data.local.AppLocalAudioDataSource
-import es.bgaleralop.galeraaudio.data.local.ArtworkCacheDataSource
-import es.bgaleralop.galeraaudio.data.local.MediaStoreAudioDataSource
+import es.bgaleralop.galeraaudio.data.local.datasource.AppLocalAudioDataSource
+import es.bgaleralop.galeraaudio.data.local.datasource.ArtworkCacheDataSource
+import es.bgaleralop.galeraaudio.data.local.datasource.MediaStoreAudioDataSource
 import es.bgaleralop.galeraaudio.domain.model.AudioSource
 import es.bgaleralop.galeraaudio.domain.model.AudioTrack
 import es.bgaleralop.galeraaudio.domain.repository.AudioRepository
+import es.bgaleralop.galeraaudio.domain.usecase.PruneTracksUseCase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -27,7 +28,8 @@ import javax.inject.Inject
 class AudioRepositoryImpl @Inject constructor(
     private val mediaStoreDataSource: MediaStoreAudioDataSource,
     private val appLocalDataSource: AppLocalAudioDataSource,
-    private val artworkCacheDataSource: ArtworkCacheDataSource
+    private val artworkCacheDataSource: ArtworkCacheDataSource,
+    private val pruneTracksUseCase: PruneTracksUseCase
 ) : AudioRepository {
     private val tracksFlow = MutableStateFlow<List<AudioTrack>>(emptyList())
     private val repoScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -46,6 +48,8 @@ class AudioRepositoryImpl @Inject constructor(
             .sortedBy { it.title.lowercase() }
 
         tracksFlow.value = initialTracks
+        //Solo se ejecuta el pruneMissing... si el escaneo a devuelto pistas.
+        pruneTracksUseCase(initialTracks.map { it.id })
         scheduleArtWorkEnrichment(initialTracks)
     }
 

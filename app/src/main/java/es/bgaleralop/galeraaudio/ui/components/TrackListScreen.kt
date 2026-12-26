@@ -17,6 +17,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.material.icons.outlined.PlaylistAddCircle
+import androidx.compose.material.icons.outlined.PlaylistRemove
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.SettingsBrightness
 import androidx.compose.material3.FilterChip
@@ -37,7 +39,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import es.bgaleralop.galeraaudio.domain.model.AudioSource
 import es.bgaleralop.galeraaudio.domain.model.AudioTrack
+import es.bgaleralop.galeraaudio.domain.model.Playlist
 import es.bgaleralop.galeraaudio.domain.model.ThemeMode
+import es.bgaleralop.galeraaudio.ui.playlist.ActivePlaylistBanner
+import es.bgaleralop.galeraaudio.ui.playlist.PlaylistFilterRow
 import es.bgaleralop.galeraaudio.ui.theme.GaleraAudioTheme
 import es.bgaleralop.galeraaudio.ui.util.formatDuration
 
@@ -49,7 +54,14 @@ fun TrackListScreen(
     isRefreshing: Boolean,
     themeMode: ThemeMode,
     errorMessage: String?,
-    onSelectedSource: (AudioSource?) -> Unit,
+    playlists: List<Playlist>,
+    selectedPlaylistId: String?,
+    onSelectSource: (AudioSource?) -> Unit,
+    onSelectPlaylist: (String?) -> Unit,
+    onCreatePlaylistClick: () -> Unit,
+    onDeletePlaylistClick: (Playlist) -> Unit,
+    onAddToPlaylistClick: (AudioTrack) -> Unit,
+    onRemoveFromPlaylistClick: (AudioTrack) -> Unit,
     onRefresh: () -> Unit,
     onCycleTheme: () -> Unit,
     onTrackClick: (AudioTrack) -> Unit,
@@ -61,6 +73,8 @@ fun TrackListScreen(
         ThemeMode.LIGHT -> Icons.Outlined.LightMode
         ThemeMode.DARK -> Icons.Outlined.DarkMode
     }
+
+    val activePlaylist = playlists.firstOrNull { it.id == selectedPlaylistId }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -99,18 +113,34 @@ fun TrackListScreen(
             ) {
                 FilterChip(
                     selected = selectedSource == null,
-                    onClick = { onSelectedSource(null) },
+                    onClick = { onSelectSource(null) },
                     label = { Text("Todas") }
                 )
                 FilterChip(
                     selected = selectedSource == AudioSource.PUBLIC_MUSIC,
-                    onClick = { onSelectedSource(AudioSource.PUBLIC_MUSIC) },
+                    onClick = { onSelectSource(AudioSource.PUBLIC_MUSIC) },
                     label = { Text("Music") }
                 )
                 FilterChip(
                     selected = selectedSource == AudioSource.APP_LOCAL,
-                    onClick = { onSelectedSource(AudioSource.APP_LOCAL) },
+                    onClick = { onSelectSource(AudioSource.APP_LOCAL) },
                     label = { Text("Local") }
+                )
+            }
+
+            PlaylistFilterRow(
+                playlists = playlists,
+                selectedPlaylistId = selectedPlaylistId,
+                onSelectedPlaylist = onSelectPlaylist,
+                onCreatePlaylistClick = onCreatePlaylistClick,
+                onDeletePlaylistClick = onDeletePlaylistClick,
+            )
+
+            if (activePlaylist != null) {
+                ActivePlaylistBanner(
+                    playlist = activePlaylist,
+                    visibleCount = tracks.size,
+                    onDeleteClick = { onDeletePlaylistClick(activePlaylist) }
                 )
             }
 
@@ -129,7 +159,11 @@ fun TrackListScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "No se encontraron pistas en este origen.",
+                        text = if (activePlaylist != null) {
+                            "No hay pistas en esta lista para el origen seleccionado."
+                        } else {
+                            "No se encontraron pistas en este origen."
+                        },
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -143,7 +177,10 @@ fun TrackListScreen(
                         TrackRow(
                             track = track,
                             isCurrent = track.id == currentTrackId,
-                            onClick = { onTrackClick(track) }
+                            showRemoveFromPlaylist = activePlaylist != null,
+                            onClick = { onTrackClick(track) },
+                            onAddToPlaylistClick = { onAddToPlaylistClick(track) },
+                            onRemoveFromPlaylistClick = { onRemoveFromPlaylistClick(track) }
                         )
                         HorizontalDivider(
                             thickness = 0.5.dp,
@@ -160,7 +197,10 @@ fun TrackListScreen(
 private fun TrackRow(
     track: AudioTrack,
     isCurrent: Boolean,
-    onClick: () -> Unit
+    showRemoveFromPlaylist: Boolean,
+    onClick: () -> Unit,
+    onAddToPlaylistClick: () -> Unit,
+    onRemoveFromPlaylistClick: () -> Unit
 ) {
     Surface(
         color = if (isCurrent) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
@@ -205,6 +245,20 @@ private fun TrackRow(
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            if (showRemoveFromPlaylist) {
+                IconButton(onClick = onRemoveFromPlaylistClick) {
+                    Icon(
+                        imageVector = Icons.Outlined.PlaylistRemove,
+                        contentDescription = null
+                    )
+                }
+            }
+            IconButton(onClick = onAddToPlaylistClick) {
+                Icon(
+                    imageVector = Icons.Outlined.PlaylistAddCircle,
+                    contentDescription = null
+                )
+            }
         }
     }
 }
@@ -245,11 +299,18 @@ private fun TrackListScreenPreview() {
             isRefreshing = false,
             themeMode = ThemeMode.DARK,
             errorMessage = null,
-            onSelectedSource = {},
+            onSelectSource = {},
             onRefresh = {},
             onCycleTheme = {},
             onTrackClick = {},
             bottomBar = {},
+            playlists = emptyList(),
+            selectedPlaylistId = "",
+            onSelectPlaylist = {},
+            onCreatePlaylistClick = {},
+            onDeletePlaylistClick = {},
+            onAddToPlaylistClick = {},
+            onRemoveFromPlaylistClick = {},
         )
     }
 }

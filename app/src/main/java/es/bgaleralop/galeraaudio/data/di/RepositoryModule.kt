@@ -11,8 +11,10 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import es.bgaleralop.galeraaudio.data.repository.AudioRepositoryImpl
+import es.bgaleralop.galeraaudio.data.repository.PlaylistRepositoryRoomImpl
 import es.bgaleralop.galeraaudio.data.repository.PreferencesRepositoryImpl
 import es.bgaleralop.galeraaudio.domain.repository.AudioRepository
+import es.bgaleralop.galeraaudio.domain.repository.PlaylistRepository
 import es.bgaleralop.galeraaudio.domain.repository.PreferencesRepository
 import javax.inject.Singleton
 
@@ -34,6 +36,12 @@ abstract class RepositoryModule {
      abstract fun bindPreferencesRepository(
          impl: PreferencesRepositoryImpl
      ): PreferencesRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPlaylistRepository(
+        impl: PlaylistRepositoryRoomImpl
+    ): PlaylistRepository
 }
 
 @Module
