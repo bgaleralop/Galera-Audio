@@ -1,10 +1,29 @@
+<div align="center">
+
 # Galera Audio
 
-**Galera Audio** (`es.bgaleralop.galeraaudio`) es un reproductor de música local para Android, **sin
-anuncios** y con enfoque **offline-first**, diseñado para reproducir de forma limpia, rápida y
-privada los archivos de audio almacenados en el dispositivo.
+**Reproductor de música local para Android. 100% offline, sin anuncios y de código abierto.**
+
+[![Release](https://img.shields.io/github/v/release/bgaleralop/Galera-Audio?style=flat-square)](https://github.com/bgaleralop/Galera-Audio/releases/latest)
+[![Android](https://img.shields.io/badge/Android-9.0%2B%20(API%2028)-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Media3](https://img.shields.io/badge/Media3-ExoPlayer-blue?style=flat-square)](https://developer.android.com/media/media3)
+
+[**Descargar APK v1.2.0**](https://github.com/bgaleralop/Galera-Audio/releases/latest) · [**Reportar
+un bug**](https://github.com/bgaleralop/Galera-Audio/issues)
+
+</div>
 
 ---
+
+## Por qué Galera Audio
+
+- **Sin anuncios ni rastreadores:** no requiere cuenta ni conexión a internet.
+- **Listas locales (Room):** crea, filtra y gestiona tus playlists sin mover ni borrar tus archivos
+  de audio.
+- **Reproducción en segundo plano real:** basado en Media3 (`MediaSessionService`) con controles en
+  notificación y restauración de sesión al reabrir.
+- **Ligero y rápido:** APK optimizado con R8 y carga de carátulas en caché con Coil.
 
 ## Características principales (v1.2.0)
 
