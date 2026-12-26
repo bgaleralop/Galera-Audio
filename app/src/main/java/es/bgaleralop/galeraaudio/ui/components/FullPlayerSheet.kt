@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.outlined.Forward30
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.PlaylistAddCircle
 import androidx.compose.material.icons.outlined.Replay30
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
@@ -55,6 +56,7 @@ fun FullPlayerSheet(
     onSkipBackward: () -> Unit,
     onSkipNext: () -> Unit,
     onSkipPrevious: () -> Unit,
+    onAddToPlaylistClick: (AudioTrack) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val track = playback.currentTrack ?: return
@@ -95,6 +97,12 @@ fun FullPlayerSheet(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                IconButton(onClick = { onAddToPlaylistClick(track) }) {
+                    Icon(
+                        imageVector = Icons.Outlined.PlaylistAddCircle,
+                        contentDescription = null
+                    )
+                }
                 Spacer(modifier = Modifier.size(48.dp))
             }
 
@@ -235,7 +243,8 @@ fun FullPlayerSheetPreview() {
                 onSkipForward = {},
                 onSkipBackward = {},
                 onSkipPrevious = {},
-                modifier = Modifier.padding(innerPadding)
+                modifier = Modifier.padding(innerPadding),
+                onAddToPlaylistClick = {}
             )
         }
     }
