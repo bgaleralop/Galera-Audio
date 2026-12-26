@@ -1,4 +1,4 @@
-package es.bgaleralop.galeraaudio.data.local
+package es.bgaleralop.galeraaudio.data.local.datasource
 
 import android.content.Context
 import android.media.MediaMetadataRetriever

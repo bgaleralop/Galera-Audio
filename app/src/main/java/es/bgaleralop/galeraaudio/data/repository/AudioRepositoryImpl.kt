@@ -1,8 +1,8 @@
 package es.bgaleralop.galeraaudio.data.repository
 
-import es.bgaleralop.galeraaudio.data.local.AppLocalAudioDataSource
-import es.bgaleralop.galeraaudio.data.local.ArtworkCacheDataSource
-import es.bgaleralop.galeraaudio.data.local.MediaStoreAudioDataSource
+import es.bgaleralop.galeraaudio.data.local.datasource.AppLocalAudioDataSource
+import es.bgaleralop.galeraaudio.data.local.datasource.ArtworkCacheDataSource
+import es.bgaleralop.galeraaudio.data.local.datasource.MediaStoreAudioDataSource
 import es.bgaleralop.galeraaudio.domain.model.AudioSource
 import es.bgaleralop.galeraaudio.domain.model.AudioTrack
 import es.bgaleralop.galeraaudio.domain.repository.AudioRepository
