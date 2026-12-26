@@ -20,8 +20,29 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    base {
+        archivesName.set("GaleraAudio-v1.2.0")
+    }
+    signingConfigs {
+        create("release") {
+            storeFile = file(
+                providers.gradleProperty("GALERA_STORE_FILE").orElse("galera-release.jks").get()
+            )
+            storePassword = providers.gradleProperty("GALERA_STORE_PASSWORD").orElse("").get()
+            keyAlias = providers.gradleProperty("GALERA_KEY_ALIAS").orElse("galear").get()
+            keyPassword = providers.gradleProperty("GALERA_KEY_PASSWORD").orElse("").get()
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
